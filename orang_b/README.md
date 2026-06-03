@@ -28,7 +28,9 @@ orang_b/
 4. Menambahkan fitur konteks makanan dari nama makanan dan dataset resep tambahan.
 5. Memfilter item agar rekomendasi berisi makanan/menu yang layak dimakan, bukan bahan mentah.
 6. Menambahkan status halal berbasis rule dari nama makanan dan ingredient text.
-7. Menghasilkan dataset final siap pakai untuk AI Engineer dan Fullstack.
+7. Menyinkronkan update dataset v6 dari teammate, termasuk meal pairing dan meal combo.
+8. Memvalidasi dan mengganti image URL yang kosong/rusak.
+9. Menghasilkan dataset final siap pakai untuk AI Engineer dan Fullstack.
 
 ## Dataset Tambahan yang Dipakai
 
@@ -61,6 +63,11 @@ Dataset tersebut dipakai untuk memperkuat:
 - `halal_status`
 - `is_halal_candidate`
 - `contains_non_halal_ingredient`
+- `pairing_group`
+- `pairing_role`
+- `meal_template_role`
+- `meal_combo_valid`
+- `image_url_status`
 
 ## Output Final
 
@@ -72,6 +79,10 @@ final_datasets/feature_enrichment_summary.csv
 final_datasets/feature_enrichment_metadata.json
 final_datasets/menu_ready_filter_summary.csv
 final_datasets/menu_ready_filter_metadata.json
+final_datasets/train_ready_v6_sync_summary.csv
+final_datasets/train_ready_v6_sync_metadata.json
+final_datasets/image_url_refresh_report.csv
+final_datasets/image_url_refresh_metadata.json
 ```
 
 `train_ready_dataset.csv` adalah file utama untuk training/rekomendasi. File ini sudah difilter agar berisi menu/makanan siap rekomendasi, buah, sayur, snack, minuman, dan staple yang layak dimakan. Bahan mentah, bumbu, kondimen, tepung, beras mentah, serta protein hewani mentah dipindahkan ke `train_ready_dataset_full_audit.csv` dengan flag dan alasan eksklusi.
@@ -93,6 +104,9 @@ scripts_python/orang_b_allergen_pipeline.py
 scripts_python/merge_orang_a_b.py
 scripts_python/enrich_ready_dataset_features.py
 scripts_python/build_menu_ready_train_dataset.py
+scripts_python/sync_train_ready_v6.py
+scripts_python/refresh_broken_image_urls.py
+scripts_python/build_interactive_dashboard.py
 ```
 
 Untuk menjalankan ulang enrichment fitur konteks:
@@ -105,6 +119,35 @@ Untuk menjalankan ulang filter real-food/menu-ready:
 
 ```bash
 python scripts_python/build_menu_ready_train_dataset.py
+```
+
+Untuk menyinkronkan update teammate v6:
+
+```bash
+python scripts_python/sync_train_ready_v6.py "C:\Users\Gateway\Downloads\train_ready_dataset_v6.csv"
+```
+
+Untuk refresh image URL yang kosong/rusak:
+
+```bash
+python scripts_python/refresh_broken_image_urls.py
+```
+
+Untuk generate dashboard interaktif:
+
+```bash
+python scripts_python/build_interactive_dashboard.py
+```
+
+## Bukti Checklist Data Scientist
+
+```text
+dashboard/nutrimatch_data_science_dashboard.html
+docs/feature_engineering_summary.md
+docs/deployment_notes.md
+docs/ab_testing_plan.md
+docs/technical_report_data_science.md
+docs/data_science_checklist_evidence.md
 ```
 
 ## Catatan
